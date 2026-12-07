@@ -1,418 +1,204 @@
-import React from "react";
-import { Box, Stack, Typography } from "@mui/material";
+import React, { useRef, useState } from "react";
+import { Box, Button, IconButton, Typography } from "@mui/material";
+import ArrowBackIcon from "@mui/icons-material/ArrowBack";
+import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { A11y } from "swiper/modules";
+import "swiper/css";
 import Section from "./Section";
+import SectionHeader from "./SectionHeader";
+import { COLORS, SERIF, hairline } from "./tokens";
 
-const BRAND_STEPS = [
-  {
-    number: "01",
-    title: "Sketch Concept",
-    body: "The circular emblem starts as a hand-drawn ring form inspired by precious-metal craftsmanship.",
-    label: "Origin",
-  },
-  {
-    number: "02",
-    title: "Final Identity",
-    body: "A refined monogram built for clarity, trust, and premium recognition across all trading touchpoints.",
-    label: "Mark",
-  },
-  {
-    number: "03",
-    title: "Real-World Applications",
-    body: "From flags and packaging to uniforms and branded stationery, the identity remains minimal and elegant.",
-    label: "Applied",
-  },
+// Specs below are the ones visible on each product photo.
+const PRODUCTS = [
+  { name: "Cast Gold Bars", detail: "999.9 fine · 1000 g", type: "Bars", image: "/images/products/gold bars.webp" },
+  { name: "1 Kilo Gold Bar", detail: "995.0 fine · 1 kg", type: "Bars", image: "/images/products/kilo-bar.webp" },
+  { name: "10 Tola Gold Bar", detail: "999.0 fine · 10 tolas", type: "Bars", image: "/images/products/tt-bar.webp" },
+  { name: "PAMP Minted Bar", detail: "Lady Fortuna design", type: "Bars", image: "/images/products/pamp-bar.webp" },
+  { name: "Gold Coins", detail: "Struck gold pieces", type: "Coins", image: "/images/products/gold-coins.webp" },
+  { name: "Bangles", detail: "Gold with stone detail", type: "Jewellery", image: "/images/products/bangles.webp" },
+  { name: "Chains & Pendants", detail: "Polished gold", type: "Jewellery", image: "/images/products/chains.webp" },
+  { name: "Rings", detail: "Gold with stone setting", type: "Jewellery", image: "/images/products/rings.webp" },
 ];
 
+const FILTERS = ["All", "Bars", "Coins", "Jewellery"];
+
+const enquiryLink = (name) =>
+  `mailto:prolinkdxb@gmail.com?subject=${encodeURIComponent(`Enquiry: ${name}`)}`;
+
+const arrowStyle = {
+  color: COLORS.goldLight,
+  border: hairline(0.35),
+  width: 46,
+  height: 46,
+  "&:hover": { bgcolor: "rgba(201,163,91,0.14)" },
+  "&.Mui-disabled": { color: "rgba(235,212,154,0.25)", borderColor: "rgba(201,163,91,0.14)" },
+};
+
 export default function ProductListing() {
+  const swiperRef = useRef(null);
+  const [filter, setFilter] = useState("All");
+  const [edges, setEdges] = useState({ start: true, end: false });
+
+  const items = filter === "All" ? PRODUCTS : PRODUCTS.filter((p) => p.type === filter);
+  const syncEdges = (swiper) => setEdges({ start: swiper.isBeginning, end: swiper.isEnd });
+
   return (
-    <Section id="identity" variant="soft">
-      {/* ── Header ── */}
-      <Box
-        data-aos="fade-up"
-        sx={{
-          display: "flex",
-          alignItems: { xs: "flex-start", md: "flex-end" },
-          justifyContent: "space-between",
-          gap: { xs: 3, md: 6 },
-          flexWrap: "wrap",
-          pb: { xs: 5, md: 6 },
-          borderBottom: "1px solid rgba(128,55,56,0.14)",
-        }}
-      >
-        <Box>
-          <Stack
-            direction="row"
-            alignItems="center"
-            spacing={1.5}
-            sx={{ mb: 3 }}
-          >
-            <Box
-              sx={{
-                width: 6,
-                height: 6,
-                transform: "rotate(45deg)",
-                bgcolor: "primary.main",
-                opacity: 0.85,
-              }}
-            />
-            <Typography
-              sx={{
-                color: "primary.main",
-                textTransform: "uppercase",
-                letterSpacing: "0.28em",
-                fontSize: 10.5,
-                fontWeight: 500,
-              }}
-            >
-              Brand Identity
-            </Typography>
-          </Stack>
+    <Section id="showcase" variant="onyx">
+      <SectionHeader
+        dark
+        center
+        eyebrow="Showcase"
+        title="Gold bullion &"
+        accent="fine jewellery."
+        description="Bars, coins and gold jewellery. Contact us for current availability and pricing."
+      />
 
-          <Typography
-            variant="h2"
+      <Box sx={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 1, mt: 5, mb: 5 }}>
+        {FILTERS.map((name) => (
+          <Button
+            key={name}
+            onClick={() => setFilter(name)}
+            aria-pressed={filter === name}
             sx={{
-              fontSize: { xs: 32, sm: 40, md: 50 },
-              lineHeight: 1.05,
-              letterSpacing: "-0.025em",
-              maxWidth: 500,
+              borderRadius: "2px",
+              px: 2.75,
+              py: 1,
+              fontSize: 11,
+              letterSpacing: "0.2em",
+              textTransform: "uppercase",
+              border: filter === name ? `1px solid ${COLORS.gold}` : hairline(0.2),
+              color: filter === name ? COLORS.onyx : "rgba(250,246,239,0.7)",
+              bgcolor: filter === name ? COLORS.gold : "transparent",
+              "&:hover": {
+                bgcolor: filter === name ? COLORS.goldLight : "rgba(201,163,91,0.1)",
+              },
             }}
           >
-            From concept ring{" "}
-            <Box component="br" sx={{ display: { xs: "none", md: "block" } }} />
-            to{" "}
-            <Box
-              component="span"
-              sx={{
-                fontStyle: "italic",
-                background:
-                  "linear-gradient(100deg,#803738 0%,#B87050 50%,#803738 100%)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-              }}
-            >
-              luxury applications.
-            </Box>
-          </Typography>
-        </Box>
-
-        <Box sx={{ maxWidth: 380, alignSelf: "flex-end" }}>
-          <Typography
-            sx={{
-              color: "text.secondary",
-              fontSize: 14.5,
-              lineHeight: 1.95,
-              mb: 2.5,
-            }}
-          >
-            Clean logo storytelling across sketch, final mark, and premium
-            mockup applications for corporate presence.
-          </Typography>
-
-          <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
-            {BRAND_STEPS.map((s) => (
-              <Box
-                key={s.number}
-                sx={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 0.75,
-                  px: 1.5,
-                  py: 0.55,
-                  borderRadius: 20,
-                  border: "1px solid rgba(128,55,56,0.2)",
-                  bgcolor: "rgba(128,55,56,0.05)",
-                }}
-              >
-                <Typography
-                  sx={{
-                    fontSize: 9,
-                    fontWeight: 600,
-                    color: "rgba(128,55,56,0.55)",
-                    letterSpacing: "0.1em",
-                  }}
-                >
-                  {s.number}
-                </Typography>
-                <Typography
-                  sx={{
-                    fontSize: 10,
-                    letterSpacing: "0.12em",
-                    textTransform: "uppercase",
-                    color: "rgba(63,31,36,0.5)",
-                  }}
-                >
-                  {s.label}
-                </Typography>
-              </Box>
-            ))}
-          </Stack>
-        </Box>
+            {name}
+          </Button>
+        ))}
       </Box>
 
-      {/* ── Cards — CSS Grid (reliable, no MUI breakpoint dependency) ── */}
-      <Box
-        sx={{
-          mt: 3,
-          display: "grid",
-          gridTemplateColumns: {
-            xs: "1fr", // 1 column on mobile
-            sm: "1fr 1fr", // 2 columns on tablet
-            md: "1fr 1fr 1fr", // 3 columns on desktop
-          },
-          gap: "20px",
-          alignItems: "stretch",
+      <Swiper
+        // remount per filter so the slider starts from the first card again
+        key={filter}
+        modules={[A11y]}
+        slidesPerView={1.18}
+        spaceBetween={16}
+        breakpoints={{
+          600: { slidesPerView: 2, spaceBetween: 18 },
+          900: { slidesPerView: 3, spaceBetween: 20 },
+          1200: { slidesPerView: 4, spaceBetween: 22 },
         }}
+        centerInsufficientSlides
+        watchOverflow
+        onSwiper={(swiper) => {
+          swiperRef.current = swiper;
+          syncEdges(swiper);
+        }}
+        onSlideChange={syncEdges}
+        onBreakpoint={syncEdges}
+        onResize={syncEdges}
+        onReachEnd={syncEdges}
+        onFromEdge={syncEdges}
       >
-        {BRAND_STEPS.map((item, i) => (
-          <Box
-            key={item.title}
-            data-aos="fade-up"
-            data-aos-delay={i * 90}
-            sx={{
-              position: "relative",
-              borderRadius: 3,
-              border: "1px solid rgba(128,55,56,0.16)",
-              bgcolor: "#FFFFFF",
-              display: "flex",
-              flexDirection: "column",
-              transition: "transform 280ms ease, box-shadow 280ms ease",
-              "&:hover": {
-                transform: "translateY(-5px)",
-                boxShadow: "0 24px 48px rgba(128,55,56,0.14)",
-              },
-              "&::before": {
-                content: '""',
-                position: "absolute",
-                top: 0,
-                left: 20,
-                right: 20,
-                height: "1px",
-                background:
-                  "linear-gradient(90deg, transparent, rgba(128,55,56,0.3), transparent)",
-              },
-            }}
-          >
-            {/* ── Image zone ── */}
+        {items.map((product) => (
+          <SwiperSlide key={product.name} style={{ height: "auto" }}>
             <Box
               sx={{
-                position: "relative",
-                bgcolor: "rgba(248,225,197,0.38)",
-                borderBottom: "1px solid rgba(128,55,56,0.1)",
-                borderRadius: "12px 12px 0 0",
-                height: { xs: 150, md: 210 },
-
-                flexShrink: 0,
-                overflow: "hidden",
+                height: "100%",
+                border: hairline(0.2),
+                bgcolor: COLORS.onyxSoft,
                 display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                "&::after": {
-                  content: '""',
-                  position: "absolute",
-                  inset: 0,
-                  background:
-                    "radial-gradient(ellipse at center, transparent 55%, rgba(128,55,56,0.07) 100%)",
-                  pointerEvents: "none",
-                },
+                flexDirection: "column",
+                "&:hover": { borderColor: "rgba(201,163,91,0.7)" },
               }}
             >
-              {/* Label badge */}
               <Box
                 sx={{
-                  position: "absolute",
-                  top: 14,
-                  left: 14,
-                  zIndex: 2,
-                  px: 1.25,
-                  py: 0.4,
-                  borderRadius: 20,
-                  border: "1px solid rgba(128,55,56,0.22)",
-                  bgcolor: "rgba(255,255,255,0.75)",
-                  backdropFilter: "blur(6px)",
-                }}
-              >
-                <Typography
-                  sx={{
-                    fontSize: 9.5,
-                    letterSpacing: "0.18em",
-                    textTransform: "uppercase",
-                    color: "rgba(128,55,56,0.7)",
-                    fontWeight: 600,
-                  }}
-                >
-                  {item.label}
-                </Typography>
-              </Box>
-
-              {/* Watermark number */}
-              <Typography
-                sx={{
-                  position: "absolute",
-                  bottom: -16,
-                  right: 12,
-                  fontFamily: '"Cormorant Garamond", serif',
-                  fontSize: { xs: 70, md: 96 },
-                  fontWeight: 700,
-                  color: "rgba(128,55,56,0.06)",
-                  lineHeight: 1,
-                  userSelect: "none",
-                  pointerEvents: "none",
-                  zIndex: 0,
-                }}
-              >
-                {item.number}
-              </Typography>
-
-              {/* Logo */}
-              <Box
-                sx={{
-                  position: "relative",
-                  zIndex: 1,
-                  width: "70%",
-                  maxWidth: { xs: 150, md: 260 },
+                  height: 280,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  background:
+                    "radial-gradient(circle at 50% 52%, rgba(235,212,154,0.2) 0%, rgba(235,212,154,0.05) 42%, transparent 70%)",
                 }}
               >
                 <Box
                   component="img"
-                  src="/images/logo.svg"
-                  alt="Brand identity"
-                  sx={{ width: "100%", objectFit: "contain", display: "block" }}
+                  src={product.image}
+                  alt={product.name}
+                  sx={{
+                    maxWidth: 220,
+                    width: "78%",
+                    height: 220,
+                    objectFit: "contain",
+                    filter: "drop-shadow(0 18px 22px rgba(0,0,0,0.55))",
+                  }}
                 />
               </Box>
-            </Box>
-
-            {/* ── Content zone ── */}
-            <Box
-              sx={{
-                p: { xs: 2.5, md: 3 },
-                flex: 1,
-                display: "flex",
-                flexDirection: "column",
-              }}
-            >
-              <Stack
-                direction="row"
-                alignItems="center"
-                spacing={1.5}
-                sx={{ mb: 2 }}
-              >
+              <Box sx={{ px: 3, pt: 2.5, pb: 3, borderTop: hairline(0.16), textAlign: "center", flex: 1 }}>
+                <Typography sx={{ fontFamily: SERIF, fontSize: 26, color: COLORS.ivory, lineHeight: 1.2 }}>
+                  {product.name}
+                </Typography>
                 <Typography
                   sx={{
-                    fontSize: 10,
-                    letterSpacing: "0.2em",
-                    color: "rgba(128,55,56,0.4)",
-                    fontWeight: 600,
+                    mt: 1,
+                    fontSize: 11,
+                    letterSpacing: "0.18em",
                     textTransform: "uppercase",
-                    whiteSpace: "nowrap",
+                    color: "rgba(235,212,154,0.65)",
+                    lineHeight: 1.6,
                   }}
                 >
-                  Step {item.number}
+                  {product.detail}
                 </Typography>
                 <Box
+                  component="a"
+                  href={enquiryLink(product.name)}
                   sx={{
-                    flex: 1,
-                    height: "1px",
-                    background:
-                      "linear-gradient(90deg, rgba(128,55,56,0.18), transparent)",
+                    display: "inline-block",
+                    mt: 2.5,
+                    pb: 0.75,
+                    fontSize: 11,
+                    fontWeight: 600,
+                    letterSpacing: "0.22em",
+                    textTransform: "uppercase",
+                    textDecoration: "none",
+                    color: COLORS.gold,
+                    borderBottom: `1px solid ${COLORS.gold}`,
+                    "&:hover": { color: COLORS.goldLight, borderColor: COLORS.goldLight },
                   }}
-                />
-              </Stack>
-
-              <Typography
-                sx={{
-                  fontFamily: '"Cormorant Garamond", serif',
-                  fontSize: { xs: 25, md: 32 },
-                  lineHeight: 1.05,
-                  letterSpacing: "-0.01em",
-                  color: "text.primary",
-                  mb: 1.5,
-                }}
-              >
-                {item.title}
-              </Typography>
-
-              <Typography
-                sx={{
-                  color: "rgba(63,31,36,0.6)",
-                  fontSize: 13.5,
-                  lineHeight: 1.9,
-                  flex: 1,
-                }}
-              >
-                {item.body}
-              </Typography>
+                >
+                  Enquire
+                </Box>
+              </Box>
             </Box>
-          </Box>
+          </SwiperSlide>
         ))}
-      </Box>
+      </Swiper>
 
-      {/* ── Footer Strip ── */}
-      <Box
-        data-aos="fade-up"
-        sx={{
-          mt: 5,
-          pt: 3.5,
-          borderTop: "1px solid rgba(128,55,56,0.12)",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          flexWrap: "wrap",
-          gap: 2,
-        }}
-      >
-        <Stack direction="row" alignItems="center" spacing={1.5}>
-          <Box
-            sx={{
-              width: 5,
-              height: 5,
-              borderRadius: "50%",
-              bgcolor: "primary.main",
-              opacity: 0.45,
-            }}
-          />
-          <Typography
-            sx={{
-              fontSize: 10.5,
-              letterSpacing: "0.2em",
-              textTransform: "uppercase",
-              color: "rgba(63,31,36,0.45)",
-            }}
+      {edges.start && edges.end ? null : (
+        <Box sx={{ display: "flex", justifyContent: "center", gap: 1.5, mt: 4 }}>
+          <IconButton
+            aria-label="Previous products"
+            disabled={edges.start}
+            onClick={() => swiperRef.current?.slidePrev()}
+            sx={arrowStyle}
           >
-            A mark built for legacy
-          </Typography>
-        </Stack>
-
-        <Stack
-          direction="row"
-          spacing={0}
-          divider={
-            <Box
-              sx={{
-                mx: 2,
-                width: "1px",
-                height: 12,
-                bgcolor: "rgba(128,55,56,0.2)",
-                alignSelf: "center",
-              }}
-            />
-          }
-          sx={{ display: { xs: "none", sm: "flex" } }}
-        >
-          {["Concept", "Identity", "Application"].map((t) => (
-            <Typography
-              key={t}
-              sx={{
-                fontSize: 10.5,
-                letterSpacing: "0.14em",
-                textTransform: "uppercase",
-                color: "rgba(63,31,36,0.4)",
-              }}
-            >
-              {t}
-            </Typography>
-          ))}
-        </Stack>
-      </Box>
+            <ArrowBackIcon sx={{ fontSize: 18 }} />
+          </IconButton>
+          <IconButton
+            aria-label="Next products"
+            disabled={edges.end}
+            onClick={() => swiperRef.current?.slideNext()}
+            sx={arrowStyle}
+          >
+            <ArrowForwardIcon sx={{ fontSize: 18 }} />
+          </IconButton>
+        </Box>
+      )}
     </Section>
   );
 }

@@ -1,6 +1,8 @@
 import React from "react";
-import { Box, Grid, Stack, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import Section from "./Section";
+import SectionHeader from "./SectionHeader";
+import { SERIF, goldText, hairline } from "./tokens";
 
 const TRUST_ITEMS = [
   { label: "Dubai Economy License", value: "1593385" },
@@ -10,127 +12,62 @@ const TRUST_ITEMS = [
 
 export default function WhyChooseUs() {
   return (
-    <Section id="trust" variant="soft">
+    <Section id="trust" variant="wine">
+      <SectionHeader
+        dark
+        center
+        eyebrow="Trust & Credibility"
+        title="Authenticity you can"
+        accent="verify instantly."
+        description="License-backed operations, transparent ownership, and clear documentation built for confident high-value transactions."
+      />
+
       <Box
         sx={{
-          display: "flex",
-          alignItems: { xs: "flex-start", md: "flex-end" },
-          justifyContent: "space-between",
-          gap: { xs: 3, md: 6 },
-          flexWrap: "wrap",
-          pb: 5,
-          borderBottom: "1px solid rgba(128,55,56,0.16)",
+          mt: 7,
+          display: "grid",
+          gridTemplateColumns: { xs: "1fr", md: "repeat(3, minmax(0,1fr))" },
+          borderTop: hairline(0.35),
+          borderBottom: hairline(0.35),
         }}
-        data-aos="fade-up"
       >
-        <Box>
-          <Stack
-            direction="row"
-            alignItems="center"
-            spacing={1.5}
-            sx={{ mb: 2.5 }}
-          >
-            <Box
-              sx={{
-                width: 24,
-                height: 1,
-                bgcolor: "primary.main",
-                opacity: 0.8,
-              }}
-            />
-            <Typography
-              sx={{
-                color: "primary.main",
-                textTransform: "uppercase",
-                letterSpacing: "0.3em",
-                fontSize: 11,
-              }}
-            >
-              Trust & Credibility
-            </Typography>
-          </Stack>
-
-          <Typography
-            variant="h2"
+        {TRUST_ITEMS.map((item, i) => (
+          <Box
+            key={item.label}
             sx={{
-              fontSize: { xs: 30, md: 46 },
-              lineHeight: 1.1,
-              letterSpacing: "-0.02em",
+              textAlign: "center",
+              py: { xs: 4, md: 6 },
+              px: 2,
+              borderLeft: { md: i === 0 ? "none" : hairline(0.25) },
+              borderTop: { xs: i === 0 ? "none" : hairline(0.25), md: "none" },
             }}
           >
-            Authenticity you can{" "}
-            <Box
-              component="span"
+            <Typography
               sx={{
-                fontStyle: "italic",
-                background:
-                  "linear-gradient(90deg,#803738 0%,#AA6E57 55%,#803738 100%)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
+                ...goldText,
+                fontStyle: "normal",
+                fontFamily: SERIF,
+                fontSize: { xs: 38, lg: 46 },
+                fontWeight: 500,
+                lineHeight: 1.2,
               }}
             >
-              verify instantly.
-            </Box>
-          </Typography>
-        </Box>
-
-        <Typography
-          sx={{
-            color: "text.secondary",
-            fontSize: 14.5,
-            lineHeight: 1.9,
-            maxWidth: 420,
-            alignSelf: "flex-end",
-          }}
-        >
-          License-backed operations, transparent ownership, and clear
-          documentation built for confident high-value transactions.
-        </Typography>
-      </Box>
-
-      <Grid container spacing={2.2} sx={{ mt: 1.5, alignItems: "stretch" }}>
-        {TRUST_ITEMS.map((item, i) => (
-          <Grid item xs={12} md={4} key={item.label}>
-            <Box
-              data-aos="fade-up"
-              data-aos-delay={i * 90}
+              {item.value}
+            </Typography>
+            <Typography
               sx={{
-                p: 2.6,
-                borderRadius: { xs: 2, md: 3 },
-                border: "1px solid rgba(128,55,56,0.16)",
-                bgcolor: "rgba(255,255,255,0.55)",
-                minHeight: { xs: "auto", md: 160 },
-                height: "100%",
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "center",
+                mt: 1.5,
+                fontSize: 11,
+                letterSpacing: "0.24em",
+                textTransform: "uppercase",
+                color: "rgba(250,246,239,0.66)",
               }}
             >
-              <Typography
-                sx={{
-                  fontSize: 11,
-                  letterSpacing: "0.18em",
-                  textTransform: "uppercase",
-                  color: "primary.main",
-                  mb: 0.8,
-                }}
-              >
-                {item.label}
-              </Typography>
-              <Typography
-                sx={{
-                  color: "text.primary",
-                  fontWeight: 600,
-                  fontSize: 17,
-                  lineHeight: 1.5,
-                }}
-              >
-                {item.value}
-              </Typography>
-            </Box>
-          </Grid>
+              {item.label}
+            </Typography>
+          </Box>
         ))}
-      </Grid>
+      </Box>
     </Section>
   );
 }

@@ -8,6 +8,7 @@ import WhoWeAre from '../components/website/WhoWeAre';
 import ProductListing from '../components/website/ProductListing';
 import WhyChooseUs from '../components/website/WhyChooseUs';
 import CTASection from '../components/website/CTASection';
+import MarketSection from '../components/website/MarketSection';
 
 const MainWebsite = () => {
   useEffect(() => {
@@ -25,6 +26,7 @@ const MainWebsite = () => {
       <NavigationBar />
 
       <WebsiteHero />
+      <MarketSection />
       <WhoWeAre />
       <ProductListing />
       <ServicesSection />

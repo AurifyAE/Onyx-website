@@ -9,7 +9,7 @@
 
   color-scheme: only light;
   color: #3F1F24;
-  background-color: #F8E1C5;
+  background-color: #FAF6EF;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -29,6 +29,8 @@ body {
   min-width: 320px;
   min-height: 100vh;
   overflow-x: hidden;
+  /* full-height digits: the serif defaults to old-style numerals */
+  font-variant-numeric: lining-nums;
 }
 
 /* Anchor jumps land nicely below sticky header */
