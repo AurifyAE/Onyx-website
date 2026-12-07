@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   AppBar,
   Box,
@@ -14,22 +14,21 @@ import {
 import MenuIcon from "@mui/icons-material/Menu";
 import CloseIcon from "@mui/icons-material/Close";
 import { useNavigate } from "react-router-dom";
+import { COLORS, goldButton, hairline, scrollToId } from "./tokens";
+
+const NAV_ITEMS = [
+  { label: "Home", id: "home" },
+  { label: "Market", id: "market" },
+  { label: "About", id: "about" },
+  { label: "Showcase", id: "showcase" },
+  { label: "Services", id: "services" },
+  { label: "Contact", id: "contact" },
+];
 
 const NavigationBar = () => {
   const navigate = useNavigate();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-
-  const navItems = useMemo(
-    () => [
-      { label: "Home", id: "home" },
-      { label: "About", id: "about" },
-      { label: "Services", id: "services" },
-      { label: "Showcase", id: "showcase" },
-      { label: "Contact", id: "contact" },
-    ],
-    [],
-  );
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -37,13 +36,6 @@ const NavigationBar = () => {
     onScroll();
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  const scrollToId = (id) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    const y = el.getBoundingClientRect().top + window.scrollY - 84;
-    window.scrollTo({ top: y, behavior: "smooth" });
-  };
 
   const handleLogoClick = () => {
     window.location.pathname === "/" ? scrollToId("home") : navigate("/");
@@ -54,12 +46,11 @@ const NavigationBar = () => {
       position="fixed"
       elevation={0}
       sx={{
-        bgcolor: scrolled ? "rgba(248,225,197,0.88)" : "transparent",
+        bgcolor: scrolled ? "rgba(14,10,9,0.92)" : "transparent",
+        backgroundImage: "none",
         backdropFilter: scrolled ? "blur(14px)" : "none",
-        borderBottom: scrolled
-          ? "1px solid rgba(128,55,56,0.16)"
-          : "1px solid transparent",
-        transition: "all 220ms ease",
+        borderBottom: scrolled ? hairline(0.28) : "1px solid transparent",
+        transition: "background-color 250ms ease, border-color 250ms ease",
       }}
     >
       <Toolbar
@@ -67,139 +58,92 @@ const NavigationBar = () => {
           maxWidth: 1400,
           width: "100%",
           mx: "auto",
-          px: { xs: 2, md: 3 },
+          px: { xs: 2.5, md: 3 },
+          minHeight: { xs: 68, md: 80 },
         }}
       >
-        {/* Logo container — fixed size, clips overflow so logos slide behind edges */}
         <Box
+          component="img"
+          src="/images/logo-white.svg"
+          alt="ONYX Bullion Jewellery Trading L.L.C"
           onClick={handleLogoClick}
-          sx={{
-            height: { xs: 28, md: 36 },
-            width: { xs: 140, md: 180 },
-            cursor: "pointer",
-            flexShrink: 0,
-          }}
-        >
-          <Box
-            component="img"
-            src="/images/logo.svg"
-            alt="Onyx Gold"
-            sx={{
-              width: "100%",
-              height: "100%",
-              objectFit: "contain",
-              objectPosition: "left",
-            }}
-          />
-        </Box>
+          sx={{ height: { xs: 42, md: 52 }, width: "auto", cursor: "pointer", flexShrink: 0 }}
+        />
 
         <Box sx={{ flex: 1 }} />
 
-        {/* Desktop nav */}
-        <Box
-          sx={{
-            display: { xs: "none", md: "flex" },
-            gap: 1.5,
-            alignItems: "center",
-          }}
-        >
-          {navItems.map((item) => (
+        <Box sx={{ display: { xs: "none", lg: "flex" }, gap: 1, alignItems: "center" }}>
+          {NAV_ITEMS.map((item) => (
             <Button
               key={item.id}
               onClick={() => scrollToId(item.id)}
               sx={{
-                color: "rgba(63,31,36,0.86)",
+                color: "rgba(250,246,239,0.82)",
+                borderRadius: 0,
                 px: 1.5,
-                "&:hover": {
-                  color: "primary.main",
-                  bgcolor: "rgba(128,55,56,0.08)",
-                },
+                fontSize: 12,
+                fontWeight: 500,
+                letterSpacing: "0.18em",
+                textTransform: "uppercase",
+                "&:hover": { color: COLORS.goldLight, bgcolor: "transparent" },
               }}
             >
               {item.label}
             </Button>
           ))}
-          <Button
-            variant="contained"
-              onClick={() => scrollToId("services")}
-            sx={{
-              ml: 1,
-              bgcolor: "primary.main",
-              color: "secondary.main",
-              px: 2.25,
-                "&:hover": { bgcolor: "#6E3038", boxShadow: "0 10px 24px rgba(128,55,56,0.2)" },
-            }}
-          >
-            Explore services
+          <Button onClick={() => scrollToId("enquire")} sx={{ ...goldButton, ml: 2, px: 2.75, py: 1.1 }}>
+            Enquire Now
           </Button>
         </Box>
 
-        {/* Mobile hamburger */}
         <IconButton
           onClick={() => setMobileOpen(true)}
-          sx={{
-            display: { xs: "inline-flex", md: "none" },
-            ml: 1,
-            color: "primary.main",
-          }}
+          sx={{ display: { xs: "inline-flex", lg: "none" }, color: COLORS.goldLight }}
           aria-label="Open menu"
         >
           <MenuIcon />
         </IconButton>
       </Toolbar>
 
-      {/* Mobile drawer — unchanged */}
       <Drawer
         anchor="right"
         open={mobileOpen}
         onClose={() => setMobileOpen(false)}
-        PaperProps={{
-          sx: {
-            width: 320,
-            bgcolor: "#F8E1C5",
-            borderLeft: "1px solid rgba(128,55,56,0.2)",
-          },
+        slotProps={{
+          paper: { sx: { width: 300, bgcolor: COLORS.onyx, borderLeft: hairline(0.3) } },
         }}
       >
-        <Box
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "flex-end",
-            px: 2,
-            py: 1.5,
-          }}
-        >
+        <Box sx={{ display: "flex", justifyContent: "flex-end", px: 2, py: 1.5 }}>
           <IconButton
             onClick={() => setMobileOpen(false)}
-            sx={{ color: "primary.main" }}
+            sx={{ color: COLORS.goldLight }}
             aria-label="Close menu"
           >
             <CloseIcon />
           </IconButton>
         </Box>
-        <Divider sx={{ borderColor: "rgba(128,55,56,0.2)" }} />
+        <Divider sx={{ borderColor: "rgba(201,163,91,0.25)" }} />
         <List sx={{ px: 1 }}>
-          {navItems.map((item) => (
+          {NAV_ITEMS.map((item) => (
             <ListItemButton
               key={item.id}
               onClick={() => {
                 setMobileOpen(false);
                 scrollToId(item.id);
               }}
-              sx={{
-                borderRadius: 2,
-                my: 0.5,
-                "&:hover": { bgcolor: "rgba(128,55,56,0.1)" },
-              }}
+              sx={{ my: 0.5, "&:hover": { bgcolor: "rgba(201,163,91,0.1)" } }}
             >
               <ListItemText
                 primary={item.label}
-                primaryTypographyProps={{
-                  fontSize: 14,
-                  letterSpacing: "0.08em",
-                  textTransform: "uppercase",
-                  color: "text.primary",
+                slotProps={{
+                  primary: {
+                    sx: {
+                      fontSize: 13,
+                      letterSpacing: "0.18em",
+                      textTransform: "uppercase",
+                      color: COLORS.ivory,
+                    },
+                  },
                 }}
               />
             </ListItemButton>
@@ -208,17 +152,11 @@ const NavigationBar = () => {
         <Box sx={{ mt: "auto", p: 2 }}>
           <Button
             fullWidth
-            variant="contained"
             onClick={() => {
               setMobileOpen(false);
               scrollToId("about");
             }}
-            sx={{
-              bgcolor: "primary.main",
-              color: "secondary.main",
-              py: 1.25,
-              "&:hover": { bgcolor: "#6E3038" },
-            }}
+            sx={goldButton}
           >
             View license
           </Button>

@@ -1,8 +1,6 @@
-import React, { useEffect } from "react";
+import React from "react";
 import { ThemeProvider, createTheme, CssBaseline } from "@mui/material";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import AOS from "aos";
-import "aos/dist/aos.css";
 import MainWebsite from "./pages/MainWebsite";
 import LiveRatesPage from "./pages/LiveRatesPage";
 import "./index.css";
@@ -17,8 +15,8 @@ const onyxTheme = createTheme({
       main: "#F8E1C5",
     },
     background: {
-      default: "#F8E1C5",
-      paper: "#FFF5E8",
+      default: "#FAF6EF",
+      paper: "#FFFFFF",
     },
     text: {
       primary: "#3F1F24",
@@ -58,7 +56,7 @@ const onyxTheme = createTheme({
     MuiCssBaseline: {
       styleOverrides: {
         body: {
-          backgroundColor: "#F8E1C5",
+          backgroundColor: "#FAF6EF",
         },
       },
     },
@@ -89,15 +87,6 @@ const onyxTheme = createTheme({
 });
 
 function App() {
-  useEffect(() => {
-    AOS.init({
-      duration: 650,
-      easing: "ease-out-cubic",
-      once: true,
-      offset: 40,
-    });
-  }, []);
-
   return (
     <ThemeProvider theme={onyxTheme}>
       <CssBaseline />

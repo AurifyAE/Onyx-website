@@ -1,76 +1,90 @@
 import React from "react";
-import { Box, Stack, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
+import { COLORS, goldText } from "./tokens";
+
+export function Eyebrow({ children, dark = false, center = false }) {
+  const color = dark ? COLORS.gold : COLORS.maroon;
+  const rule = <Box sx={{ width: 34, height: "1px", bgcolor: color, opacity: 0.7 }} />;
+
+  return (
+    <Box
+      sx={{
+        display: "flex",
+        alignItems: "center",
+        justifyContent: center ? "center" : "flex-start",
+        gap: 1.5,
+        mb: 2.5,
+      }}
+    >
+      {rule}
+      <Typography
+        sx={{
+          color,
+          fontSize: 11,
+          fontWeight: 600,
+          letterSpacing: "0.3em",
+          textTransform: "uppercase",
+        }}
+      >
+        {children}
+      </Typography>
+      {center ? rule : null}
+    </Box>
+  );
+}
 
 export default function SectionHeader({
   eyebrow,
   title,
+  accent,
+  suffix,
   description,
-  align = "left",
+  dark = false,
+  center = false,
 }) {
-  const isCenter = align === "center";
-
   return (
-    <Stack
-      spacing={{ xs: 1.1, sm: 1.35, md: 1.5 }}
+    <Box
       sx={{
-        mb: { xs: 2.5, sm: 3, md: 5 },
-        textAlign: isCenter ? "center" : "left",
-        display: isCenter ? "flex" : "block",
-        flexDirection: isCenter ? "column" : "row",
-        alignItems: isCenter ? "center" : "flex-start",
-        justifyContent: isCenter ? "center" : "flex-start",
+        textAlign: center ? "center" : "left",
+        maxWidth: center ? 760 : "none",
+        mx: center ? "auto" : 0,
       }}
     >
-      {eyebrow ? (
-        <Typography
-          sx={{
-            color: "primary.main",
-            textTransform: "uppercase",
-            letterSpacing: { xs: "0.2em", md: "0.26em" },
-            fontSize: { xs: 10.5, sm: 11, md: 12 },
-            opacity: 0.9,
-          }}
-        >
-          {eyebrow}
-        </Typography>
-      ) : null}
-
+      <Eyebrow dark={dark} center={center}>
+        {eyebrow}
+      </Eyebrow>
       <Typography
         variant="h2"
         sx={{
-          fontSize: { xs: 26, sm: 30, md: 40, lg: 44 },
-          lineHeight: { xs: 1.15, md: 1.08 },
-          letterSpacing: { xs: "-0.015em", md: "-0.02em" },
+          fontSize: { xs: 36, sm: 46, md: 56 },
+          fontWeight: 500,
+          lineHeight: 1.08,
+          color: dark ? COLORS.ivory : COLORS.ink,
         }}
       >
-        {title}
+        {title}{" "}
+        <Box
+          component="span"
+          sx={dark ? goldText : { fontStyle: "italic", color: COLORS.maroon }}
+        >
+          {accent}
+        </Box>
+        {suffix ? ` ${suffix}` : null}
       </Typography>
-
       {description ? (
         <Typography
           sx={{
-            color: "text.secondary",
-            lineHeight: { xs: 1.75, md: 1.9 },
-            fontSize: { xs: 13.5, md: 16 },
-            maxWidth: isCenter ? 820 : 760,
-            mx: isCenter ? "auto" : 0,
+            mt: 2.5,
+            mx: center ? "auto" : 0,
+            maxWidth: 560,
+            fontSize: { xs: 14.5, md: 16 },
+            lineHeight: 1.9,
+            color: dark ? "rgba(250,246,239,0.68)" : "rgba(42,21,23,0.68)",
           }}
         >
           {description}
         </Typography>
       ) : null}
-
-      <Box
-        sx={{
-          mt: { xs: 0.75, md: 1 },
-          height: 1,
-          width: { xs: 52, md: 72 },
-          mx: isCenter ? "auto" : 0,
-          background:
-            "linear-gradient(to right, transparent, rgba(248,225,197,0.95), transparent)",
-          opacity: 0.55,
-        }}
-      />
-    </Stack>
+    </Box>
   );
 }
