@@ -1,6 +1,7 @@
 import React from "react";
 import { Box, Button, Container, Typography } from "@mui/material";
 import { COLORS, hairline, scrollToId } from "./tokens";
+import { ADDRESS, EMAIL, PHONES } from "./contact";
 
 const NAVIGATE = [
   { label: "Home", id: "home" },
@@ -96,30 +97,26 @@ const WebsiteFooter = () => (
         <Box>
           <Typography sx={heading}>Contact</Typography>
           <Typography sx={{ ...body, mb: 1.5 }}>
-            Office 103, 1st Floor, Aldallal Building
-            <br />
-            30B Street, Al Daghaya – Al Sabkha, Dubai
-            <br />
-            P.O Box: 113-6621
+            {ADDRESS.map((line) => (
+              <Box component="span" key={line} sx={{ display: "block", lineHeight: "inherit" }}>
+                {line}
+              </Box>
+            ))}
           </Typography>
-          <Typography sx={{ ...body, overflowWrap: "anywhere" }}>
+          <Typography sx={{ ...body, mb: 1.5, overflowWrap: "anywhere" }}>
             Email:{" "}
-            <Box component="a" href="mailto:prolinkdxb@gmail.com" sx={link}>
-              PROLINKDXB@GMAIL.COM
+            <Box component="a" href={`mailto:${EMAIL}`} sx={link}>
+              {EMAIL}
             </Box>
           </Typography>
-          <Typography sx={body}>
-            Phone:{" "}
-            <Box component="a" href="tel:043266577" sx={link}>
-              04 326 6577
-            </Box>
-          </Typography>
-          <Typography sx={body}>
-            Mobile:{" "}
-            <Box component="a" href="tel:+971554539941" sx={link}>
-              +971 55 453 9941
-            </Box>
-          </Typography>
+          {Object.values(PHONES).map((phone) => (
+            <Typography key={phone.href} sx={body}>
+              {phone.label}:{" "}
+              <Box component="a" href={phone.href} sx={{ ...link, whiteSpace: "nowrap" }}>
+                {phone.number}
+              </Box>
+            </Typography>
+          ))}
         </Box>
       </Box>
 
