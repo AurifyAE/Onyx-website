@@ -8,6 +8,7 @@ import "swiper/css";
 import Section from "./Section";
 import SectionHeader from "./SectionHeader";
 import { COLORS, SERIF, hairline } from "./tokens";
+import { EMAIL } from "./contact";
 
 // Specs below are the ones visible on each product photo.
 const PRODUCTS = [
@@ -24,7 +25,7 @@ const PRODUCTS = [
 const FILTERS = ["All", "Bars", "Coins", "Jewellery"];
 
 const enquiryLink = (name) =>
-  `mailto:prolinkdxb@gmail.com?subject=${encodeURIComponent(`Enquiry: ${name}`)}`;
+  `mailto:${EMAIL}?subject=${encodeURIComponent(`Enquiry: ${name}`)}`;
 
 const arrowStyle = {
   color: COLORS.goldLight,

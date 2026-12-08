@@ -2,6 +2,7 @@ import React from "react";
 import { Box, Button, Container } from "@mui/material";
 import SectionHeader from "./SectionHeader";
 import { COLORS, ghostButton, goldButton } from "./tokens";
+import { EMAIL, PHONES } from "./contact";
 
 export default function CTASection() {
   return (
@@ -28,10 +29,10 @@ export default function CTASection() {
           description="Tell us what you are looking to buy or supply, and ask for current availability and pricing."
         />
         <Box sx={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 1.5, mt: 5 }}>
-          <Button href="tel:+971554539941" sx={goldButton}>
-            Call +971 55 453 9941
+          <Button href={PHONES.sales.href} sx={goldButton}>
+            Call {PHONES.sales.number}
           </Button>
-          <Button href="mailto:prolinkdxb@gmail.com" sx={ghostButton}>
+          <Button href={`mailto:${EMAIL}`} sx={ghostButton}>
             Email Us
           </Button>
         </Box>
